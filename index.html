@@ -1,255 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OTC AI SIGNAL PRO</title>
-<style>
-:root{--bg:#080c16;--panel:#111a2b;--text:#edf4ff;--muted:#8da1bd;--line:#24334c;--cyan:#00e5ff;--green:#00e69a;--red:#ff496c;--purple:#a66bff}
-.light{--bg:#edf2fa;--panel:#fff;--text:#15243a;--muted:#60738c;--line:#d5dfed}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
-header{padding:16px;background:linear-gradient(110deg,#101b35,#17102c);border-bottom:1px solid var(--cyan);position:sticky;top:0;z-index:5}
-.brand{font-size:20px;font-weight:900;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 12px #00bfff}
-.sub{font-size:11px;color:#9db4d2;margin-top:5px}
-main{padding:12px;max-width:1000px;margin:auto;padding-bottom:85px}
-nav{display:flex;gap:7px;overflow:auto;padding:10px 0;position:sticky;top:65px;background:var(--bg);z-index:4}
-nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:9px;white-space:nowrap}
-nav button.active{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px #00dfff35}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 5px 18px #0002}
-h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;color:var(--cyan);margin:8px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#15233a;border:1px solid #29415f;border-radius:11px;padding:12px}
-.light .stat{background:#edf4fc;border-color:#d4e1f1}
-.big{font-size:22px;font-weight:900;margin-top:7px}
-.muted{color:var(--muted);font-size:12px}
-.green{color:var(--green)}.red{color:var(--red)}.cyan{color:var(--cyan)}
-select,input,textarea{width:100%;padding:11px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);margin:5px 0 10px}
-button{cursor:pointer}.btn-primary{background:#063b50;border-color:var(--cyan);color:#fff}
-.btn-green{background:#06452f;border-color:var(--green);color:white}
-.btn-red{background:#4a1728;border-color:var(--red);color:white}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-#chart{width:100%;height:260px;display:block;background:#091322;border-radius:10px}
-.signal{font-size:30px;font-weight:900;text-align:center;padding:14px;border:1px solid var(--line);border-radius:12px}
-.signal.BUY{color:var(--green);border-color:var(--green)}
-.signal.SELL{color:var(--red);border-color:var(--red)}
-.signal.WAIT{color:#ffc65c}
-.hidden{display:none!important}
-.item{padding:10px 0;border-bottom:1px solid var(--line)}
-small{color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <title>OTC AI TRADE PRO</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
- <div class="brand">✴ OTC AI SIGNAL PRO</div>
- <div class="sub">FOREX EDITION • ICT / SMC • TECHNICAL ANALYSIS</div>
-</header>
-<main>
-<nav id="nav"></nav>
 
-<section id="home" class="page">
- <div class="panel">
-  <div class="row"><div><h2>Market Dashboard</h2><div class="muted" id="source">Waiting for data source</div></div><button class="btn btn-primary" onclick="refresh()">↻ Refresh</button></div>
-  <label class="muted">Forex Pair</label>
-  <input id="pair" list="pairs" value="EUR/USD" onchange="loadMarket()">
-  <datalist id="pairs">
-   <option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/CHF</option><option>AUD/USD</option><option>USD/CAD</option><option>NZD/USD</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/JPY</option><option>EUR/CHF</option><option>GBP/CHF</option><option>CAD/JPY</option><option>CHF/JPY</option><option>NZD/JPY</option><option>EUR/AUD</option><option>EUR/CAD</option><option>GBP/AUD</option><option>AUD/CAD</option><option>USD/INR</option><option>USD/TRY</option><option>USD/ZAR</option><option>USD/MXN</option><option>USD/SGD</option><option>USD/HKD</option><option>USD/THB</option>
-  </datalist>
-  <div class="row">
-   <div><label class="muted">Timeframe</label><select id="tf" onchange="loadMarket()"><option>1min</option><option>5min</option><option>15min</option><option>30min</option><option>1h</option><option>4h</option><option>1day</option></select></div>
-   <div><label class="muted">Auto refresh</label><select id="refreshRate" onchange="setRefresh()"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="0">Off</option></select></div>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">✴ OTC AI <span>TRADE PRO</span></div>
+      <div class="top-actions">
+        <span class="demo-tag">DEMO ACCOUNT</span>
+        <button id="themeBtn" aria-label="Toggle theme">☼</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-card">
+          <div class="logo-mark">✴</div>
+          <p class="eyebrow">NEXT GENERATION TRADING TERMINAL</p>
+          <h1>Trade Smarter.<br><span>Learn Faster.</span></h1>
+          <p class="muted">Explore binary and simulated OTC markets in a demo environment.</p>
+          <button id="enterBtn" class="primary-btn">ENTER DEMO TERMINAL →</button>
+          <p class="small-note">No real money • Virtual demo experience</p>
+        </div>
+      </section>
+
+      <section id="terminal" class="terminal hidden">
+        <div class="market-bar">
+          <div>
+            <span class="muted small">SELECTED MARKET</span>
+            <h2 id="assetName">EUR/USD OTC</h2>
+          </div>
+          <select id="assetSelect" aria-label="Select asset">
+            <option value="EUR/USD OTC">EUR/USD OTC</option>
+            <option value="GBP/USD OTC">GBP/USD OTC</option>
+            <option value="USD/JPY OTC">USD/JPY OTC</option>
+            <option value="AUD/USD OTC">AUD/USD OTC</option>
+            <option value="BTC/USD DEMO">BTC/USD DEMO</option>
+            <option value="GOLD DEMO">GOLD DEMO</option>
+          </select>
+        </div>
+
+        <div class="account-strip">
+          <div>
+            <span class="muted small">VIRTUAL BALANCE</span>
+            <strong id="balance">$10,000.00</strong>
+          </div>
+          <div>
+            <span class="muted small">MARKET MODE</span>
+            <strong class="green-text">SIMULATED DEMO</strong>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-heading">
+            <div>
+              <h3>Market Chart</h3>
+              <span class="muted small">Illustrative simulated prices</span>
+            </div>
+            <select id="timeframe" aria-label="Chart timeframe">
+              <option value="1">1 minute</option>
+              <option value="5">5 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </div>
+          <div class="chart-placeholder">
+            <div class="chart-watermark">OTC AI TRADE PRO</div>
+            <canvas id="priceChart"></canvas>
+          </div>
+          <div class="chart-tools">
+            <button id="zoomIn">＋ Zoom</button>
+            <button id="zoomOut">－ Zoom</button>
+            <button id="resetChart">Reset</button>
+          </div>
+        </div>
+
+        <div class="trade-card">
+          <h3>New Demo Trade</h3>
+          <div class="trade-fields">
+            <label>
+              Investment amount ($)
+              <input id="investment" type="number" min="1" max="10000" value="100">
+            </label>
+            <label>
+              Expiry time
+              <select id="expiry">
+                <option value="30">30 seconds</option>
+                <option value="60" selected>1 minute</option>
+                <option value="180">3 minutes</option>
+                <option value="300">5 minutes</option>
+              </select>
+            </label>
+          </div>
+          <div class="payout-row">
+            <span>Demo payout</span>
+            <strong id="payout">85%</strong>
+          </div>
+          <div class="trade-buttons">
+            <button id="buyBtn" class="buy-btn">▲ BUY / UP</button>
+            <button id="sellBtn" class="sell-btn">▼ SELL / DOWN</button>
+          </div>
+          <p id="tradeMessage" class="trade-message">Choose a direction to start a demo trade.</p>
+        </div>
+
+        <div class="history-card">
+          <h3>Demo Trade History</h3>
+          <div id="historyList" class="history-list">
+            <p class="muted">No demo trades yet.</p>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>TRADING DISCLAIMER</strong>
+          <p>This is a simulated educational demo. Prices, chart movements, trades and results are not live market data or real executions. No profit is guaranteed. Real-money trading is not enabled.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>OTC AI TRADE PRO <span>•</span> Educational Demo Platform</footer>
   </div>
- </div>
- <div class="grid">
-  <div class="stat"><div class="muted">Current Price</div><div class="big" id="price">--</div></div>
-  <div class="stat"><div class="muted">Market Trend</div><div class="big" id="trend">--</div></div>
-  <div class="stat"><div class="muted">RSI (14)</div><div class="big" id="rsi">--</div></div>
-  <div class="stat"><div class="muted">EMA 9 / 21</div><div class="big" id="ema">--</div></div>
- </div>
- <div class="panel">
-  <h2>AI Signal Center</h2>
-  <div class="signal WAIT" id="signal">WAIT</div>
-  <div class="muted" style="text-align:center;margin:9px" id="signalStatus">Waiting for market candles</div>
-  <div class="grid">
-   <div><div class="muted">Entry</div><b id="entry">--</b></div>
-   <div><div class="muted">Stop Loss</div><b id="sl">--</b></div>
-   <div><div class="muted">Take Profit</div><b id="tp">--</b></div>
-   <div><div class="muted">Confluence Score</div><b id="score">--</b></div>
-  </div>
-  <p class="muted" id="reason">Signal explanation will appear here.</p>
- </div>
- <div class="panel">
-  <div class="row"><h2>Live Candlestick Chart</h2><span class="muted" id="lastUpdate">Not updated</span></div>
-  <canvas id="chart"></canvas>
-  <small>Chart uses the selected data feed. Updates depend on provider availability.</small>
- </div>
- <div class="panel"><h2>Market Conditions</h2><div id="conditions" class="muted">Waiting for data.</div></div>
-</section>
 
-<section id="market" class="page hidden">
- <div class="panel"><h2>Forex Market Watch</h2><p class="muted">Select a pair to analyse. Availability depends on your data provider.</p><div id="watch"></div></div>
-</section>
-
-<section id="charts" class="page hidden">
- <div class="panel"><h2>Advanced Chart</h2><p class="muted">Candlesticks, EMA trend and price structure.</p><canvas id="chart2" style="width:100%;height:260px;background:#091322"></canvas><button class="btn" onclick="drawChart('chart2')">Redraw chart</button></div>
-</section>
-
-<section id="signals" class="page hidden">
- <div class="panel"><h2>Signal History</h2><div id="history">No signals recorded yet.</div></div>
-</section>
-
-<section id="ict" class="page hidden">
- <div class="panel"><h2>ICT / Smart Money Concepts</h2><div id="ictResult" class="muted">Load market candles to analyse.</div>
- <p class="muted">This is a simplified rule-based approximation, not a complete ICT model or institutional order-flow feed.</p></div>
-</section>
-
-<section id="indicators" class="page hidden">
- <div class="panel"><h2>Indicator Lab</h2><div id="indicatorResult">Load candles to calculate indicators.</div></div>
-</section>
-
-<section id="screenshot" class="page hidden">
- <div class="panel"><h2>Screenshot Lab</h2><p class="muted">Upload a chart screenshot for viewing. This version does not automatically recognise chart patterns from images.</p><input type="file" accept="image/*" onchange="previewImage(event)"><img id="preview" style="max-width:100%;display:none;border-radius:10px"></div>
-</section>
-
-<section id="manual" class="page hidden">
- <div class="panel"><h2>Manual Candle Lab</h2><p class="muted">Enter candle OHLC values for a basic candle assessment.</p>
- <label>Open</label><input id="mo" type="number" step="any">
- <label>High</label><input id="mh" type="number" step="any">
- <label>Low</label><input id="ml" type="number" step="any">
- <label>Close</label><input id="mc" type="number" step="any">
- <button class="btn btn-primary" onclick="manualAnalyse()">Analyse Candle</button><p id="manualResult"></p></div>
-</section>
-
-<section id="strategy" class="page hidden">
- <div class="panel"><h2>Strategy Builder</h2><p>Current strategy uses EMA 9/21, RSI 14 and MACD direction.</p><p class="muted">A BUY/SELL requires multiple conditions to align. WAIT is valid when conditions are unclear.</p></div>
-</section>
-
-<section id="backtest" class="page hidden">
- <div class="panel"><h2>Simple Historical Backtest</h2><p class="muted">Tests EMA 9/21 crossover on currently loaded candles. Past results do not predict future performance.</p><button class="btn btn-primary" onclick="backtest()">Run Backtest</button><div id="backtestResult"></div></div>
-</section>
-
-<section id="risk" class="page hidden">
- <div class="panel"><h2>Risk Calculator</h2>
- <label>Account balance</label><input id="balance" type="number" value="1000">
- <label>Risk percentage</label><input id="riskPct" type="number" value="1" step=".1">
- <label>Stop loss distance (pips)</label><input id="pips" type="number" value="20">
- <button class="btn btn-primary" onclick="calcRisk()">Calculate</button><div id="riskResult"></div>
- <p class="muted">Position sizing is an estimate. Pip value varies by currency pair, account currency and broker.</p></div>
-</section>
-
-<section id="journal" class="page hidden">
- <div class="panel"><h2>Trade Journal</h2><label>Pair / notes</label><input id="journalNote" placeholder="Example: EUR/USD demo BUY">
- <label>Result</label><select id="journalResult"><option>Planned</option><option>Win</option><option>Loss</option><option>Break-even</option></select>
- <button class="btn btn-primary" onclick="addJournal()">Save Entry</button><div id="journalList"></div></div>
-</section>
-
-<section id="alerts" class="page hidden">
- <div class="panel"><h2>Alerts</h2><button class="btn btn-primary" onclick="enableAlerts()">Enable browser notifications</button><button class="btn" onclick="voiceTest()">Test voice alert</button><p class="muted">Notifications depend on browser permission and device settings.</p></div>
-</section>
-
-<section id="settings" class="page hidden">
- <div class="panel"><h2>Data Feed Settings</h2>
- <p class="muted">Twelve Data API key. Get a key from the provider's official website and check its current free-plan limits.</p>
- <input id="apiKey" type="password" placeholder="Enter Twelve Data API key">
- <button class="btn btn-primary" onclick="saveKey()">Save API Key</button>
- <button class="btn" onclick="clearKey()">Remove API Key</button>
- <p id="keyStatus" class="muted"></p>
- <p class="muted">This app requests Forex time-series data from Twelve Data. Free plans can have request limits, delays, or unsupported pairs. Do not share your API key.</p>
- </div>
- <div class="panel"><h2>Appearance & Language</h2><button class="btn" onclick="toggleTheme()">Toggle dark / light theme</button><select id="language"><option>English</option><option>Tamil</option><option>Tanglish</option></select></div>
- <div class="panel"><h2>Data Backup</h2><button class="btn" onclick="exportData()">Export history CSV</button><button class="btn" onclick="clearHistory()">Clear signal history</button></div>
- <div class="panel"><h2>Free Learning Academy</h2><a href="https://tradingstrategycourse.com/courses-archive/" target="_blank" style="color:var(--cyan)">Free trading courses – TradingStrategyCourse.com</a></div>
-</section>
-<footer>OTC AI SIGNAL PRO ✴ • Educational analysis tool • Not financial advice</footer>
-</main>
-
-<script>
-const $=id=>document.getElementById(id);
-let candles=[],timer=null,historyData=JSON.parse(localStorage.getItem("otcHistory")||"[]"),journal=JSON.parse(localStorage.getItem("otcJournal")||"[]"),latestSignal="WAIT";
-const pairs=["EUR/USD","GBP/USD","USD/JPY","USD/CHF","AUD/USD","USD/CAD","NZD/USD","EUR/GBP","EUR/JPY","GBP/JPY","AUD/JPY","EUR/CHF","GBP/CHF","CAD/JPY","CHF/JPY","NZD/JPY","EUR/AUD","EUR/CAD","GBP/AUD","AUD/CAD","USD/INR","USD/TRY","USD/ZAR","USD/MXN","USD/SGD","USD/HKD","USD/THB"];
-const tabs=[["home","Home"],["market","Market"],["charts","Chart"],["signals","Signals"],["ict","ICT / SMC"],["indicators","Indicators"],["screenshot","Screenshot"],["manual","Manual Candle"],["strategy","Strategy"],["backtest","Backtest"],["risk","Risk"],["journal","Journal"],["alerts","Alerts"],["settings","Settings"]];
-$("nav").innerHTML=tabs.map((t,i)=>`<button class="${i===0?"active":""}" onclick="showPage('${t[0]}',this)">${t[1]}</button>`).join("");
-function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");if(id==="charts")drawChart("chart2");if(id==="signals")renderHistory();if(id==="journal")renderJournal();}
-function saveKey(){localStorage.setItem("otcApiKey",$("apiKey").value.trim());$("keyStatus").textContent="API key saved on this device.";loadMarket();}
-function clearKey(){localStorage.removeItem("otcApiKey");$("apiKey").value="";$("keyStatus").textContent="API key removed.";loadMarket();}
-$("apiKey").value=localStorage.getItem("otcApiKey")||"";
-function pairSymbol(){return $("pair").value.trim().toUpperCase().replace("-","/");}
-async function loadMarket(){clearInterval(timer);await refresh();setRefresh();}
-async function refresh(){
- const key=localStorage.getItem("otcApiKey"),symbol=pairSymbol(),interval=$("tf").value;
- if(!symbol.includes("/")||symbol.split("/").length!==2){$("source").textContent="Enter a valid pair such as EUR/USD";return;}
- if(!key){demoData();return;}
- $("source").textContent="Connecting to Twelve Data…";
- try{
-  const url=`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&outputsize=100&apikey=${encodeURIComponent(key)}`;
-  const response=await fetch(url);const data=await response.json();
-  if(!response.ok||data.status==="error"||!data.values)throw Error(data.message||"Provider did not return candle data");
-  candles=data.values.slice().reverse().map(x=>({time:x.datetime,o:+x.open,h:+x.high,l:+x.low,c:+x.close}));
-  $("source").textContent="Twelve Data • Provider feed • "+symbol;
-  updateUI();
- }catch(e){$("source").textContent="Feed error: "+e.message+" • Showing DEMO DATA";demoData();}
-}
-function demoData(){
- let seed=pairSymbol().split("").reduce((a,c)=>a+c.charCodeAt(0),0),base=pairSymbol().includes("JPY")?150:pairSymbol().includes("INR")?83:1.08;
- let s=seed;const rand=()=>{s=(s*9301+49297)%233280;return s/233280};
- let p=base;
- candles=Array.from({length:100},(_,i)=>{let o=p,move=(rand()-.49)*base*.002,c=o+move,h=Math.max(o,c)+rand()*base*.0007,l=Math.min(o,c)-rand()*base*.0007;p=c;return{time:i,o,h,l,c};});
- $("source").textContent="DEMO DATA • Simulated candles • Not live market prices";
- updateUI();
-}
-function ema(values,n){let k=2/(n+1),out=[];values.forEach((v,i)=>out.push(i? v*k+out[i-1]*(1-k):v));return out;}
-function rsi(values,n=14){if(values.length<n+1)return 50;let gains=0,losses=0;for(let i=values.length-n;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}return losses===0?100:100-100/(1+gains/losses);}
-function updateUI(){
- if(!candles.length)return;
- const closes=candles.map(x=>x.c),e9=ema(closes,9),e21=ema(closes,21),r=rsi(closes),last=closes.at(-1),prev=closes.at(-2);
- const macd=ema(closes,12).at(-1)-ema(closes,26).at(-1),trend=e9.at(-1)>e21.at(-1)?"BULLISH":e9.at(-1)<e21.at(-1)?"BEARISH":"SIDEWAYS";
- let score=0;if(e9.at(-1)>e21.at(-1))score+=1;if(last>e9.at(-1))score+=1;if(r>50&&r<70)score+=1;if(macd>0)score+=1;
- if(e9.at(-1)<e21.at(-1))score-=1;if(last<e9.at(-1))score-=1;if(r<50&&r>30)score-=1;if(macd<0)score-=1;
- let sig=score>=3?"BUY":score<=-3?"SELL":"WAIT";
- $("price").textContent=last.toFixed(pairSymbol().includes("JPY")?3:5);$("trend").textContent=trend;$("rsi").textContent=r.toFixed(1);$("ema").textContent=e9.at(-1).toFixed(5)+" / "+e21.at(-1).toFixed(5);
- $("signal").textContent=sig;$("signal").className="signal "+sig;$("signalStatus").textContent="Rule-based technical signal • "+new Date().toLocaleTimeString();
- let risk=Math.abs(last-prev)*2||last*.001,entry=last,sl=sig==="BUY"?entry-risk:sig==="SELL"?entry+risk:NaN,tp=sig==="BUY"?entry+risk*2:sig==="SELL"?entry-risk*2:NaN;
- $("entry").textContent=entry.toFixed(5);$("sl").textContent=Number.isFinite(sl)?sl.toFixed(5):"--";$("tp").textContent=Number.isFinite(tp)?tp.toFixed(5):"--";$("score").textContent=Math.abs(score)+"/4 confluence";
- $("reason").textContent=`${trend} EMA structure. RSI ${r.toFixed(1)}. MACD ${macd>0?"positive":"negative"}. This is a basic technical filter, not an AI prediction or probability of profit.`;
- $("conditions").textContent=`EMA 9: ${e9.at(-1).toFixed(5)} | EMA 21: ${e21.at(-1).toFixed(5)} | MACD: ${macd.toFixed(6)} | RSI: ${r.toFixed(1)} | Previous candle: ${prev.toFixed(5)}`;
- $("lastUpdate").textContent=new Date().toLocaleTimeString();
- $("ictResult").innerHTML=`<b>Trend:</b> ${trend}<br><b>Recent high:</b> ${Math.max(...candles.slice(-20).map(x=>x.h)).toFixed(5)}<br><b>Recent low:</b> ${Math.min(...candles.slice(-20).map(x=>x.l)).toFixed(5)}<br><b>Structure:</b> ${last>Math.max(...candles.slice(-10,-1).map(x=>x.h))?"Possible bullish break":last<Math.min(...candles.slice(-10,-1).map(x=>x.l))?"Possible bearish break":"No clear recent break"}<br><small>Basic price-structure approximation; not a verified ICT setup.</small>`;
- $("indicatorResult").innerHTML=`EMA 9: ${e9.at(-1).toFixed(5)}<br>EMA 21: ${e21.at(-1).toFixed(5)}<br>EMA 50: ${ema(closes,50).at(-1).toFixed(5)}<br>RSI 14: ${r.toFixed(2)}<br>MACD: ${macd.toFixed(6)}<br> Bollinger bands and tick volume are not calculated in this starter build.`;
- drawChart("chart");if(sig!=="WAIT"&&sig!==latestSignal){recordSignal(sig,last);notifySignal(sig);}latestSignal=sig;
- renderWatch();
-}
-function drawChart(id){
- const c=$(id);if(!c||!candles.length)return;const rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=260*dpr;
- const ctx=c.getContext("2d");ctx.scale(dpr,dpr);let w=rect.width,h=260;
- ctx.fillStyle="#091322";ctx.fillRect(0,0,w,h);
- const arr=candles.slice(-55),max=Math.max(...arr.map(x=>x.h)),min=Math.min(...arr.map(x=>x.l)),range=max-min||1;
- for(let i=0;i<5;i++){let y=15+i*55;ctx.strokeStyle="#1b2d45";ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
- const step=w/arr.length;
- arr.forEach((x,i)=>{let cx=i*step+step/2,yo=15+(max-x.o)/range*220,yc=15+(max-x.c)/range*220,yh=15+(max-x.h)/range*220,yl=15+(max-x.l)/range*220,color=x.c>=x.o?"#00e69a":"#ff496c";ctx.strokeStyle=color;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(cx,yh);ctx.lineTo(cx,yl);ctx.stroke();let bh=Math.max(2,Math.abs(yc-yo));ctx.fillRect(cx-step*.3,Math.min(yo,yc),step*.6,bh);});
-}
-function recordSignal(sig,price){historyData.unshift({time:new Date().toLocaleString(),pair:pairSymbol(),signal:sig,price});historyData=historyData.slice(0,100);localStorage.setItem("otcHistory",JSON.stringify(historyData));renderHistory();}
-function renderHistory(){$("history").innerHTML=historyData.length?historyData.map(x=>`<div class="item"><b class="${x.signal==="BUY"?"green":"red"}">${x.signal}</b> ${x.pair} • ${x.price}<br><small>${x.time}</small></div>`).join(""):"No signals recorded yet.";}
-function renderWatch(){$("watch").innerHTML=pairs.map(p=>`<button class="btn" style="margin:3px" onclick="choosePair('${p}')">${p}</button>`).join("");}
-function choosePair(p){$("pair").value=p;showPage("home",document.querySelector("nav button"));loadMarket();}
-function setRefresh(){clearInterval(timer);let n=+$("refreshRate").value;if(n>0)timer=setInterval(refresh,n*1000);}
-function notifySignal(sig){if(Notification.permission==="granted")new Notification("OTC AI SIGNAL PRO",{body:pairSymbol()+" "+sig+" • Check chart and feed source"});if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(pairSymbol()+" "+sig);speechSynthesis.speak(u);}}
-function enableAlerts(){if("Notification"in window)Notification.requestPermission().then(x=>alert("Notification permission: "+x));else alert("Notifications not supported.");}
-function voiceTest(){if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance("Forex signal alert test");speechSynthesis.speak(u);}else alert("Voice not supported.");}
-function manualAnalyse(){let o=+$("mo").value,h=+$("mh").value,l=+$("ml").value,c=+$("mc").value;if(![o,h,l,c].every(Number.isFinite)||h<Math.max(o,c)||l>Math.min(o,c)){ $("manualResult").textContent="Please enter valid OHLC values.";return;} $("manualResult").textContent=c>o?"Bullish candle":c<o?"Bearish candle":"Neutral candle";}
-function calcRisk(){let b=+$("balance").value,p=+$("riskPct").value,d=+$("pips").value;if(b<=0||p<=0||d<=0){$("riskResult").textContent="Enter positive values.";return;}let risk=b*p/100;$("riskResult").innerHTML=`Estimated money risk: <b>${risk.toFixed(2)}</b><br>Risk per pip: ${(risk/d).toFixed(4)} (account currency) <br><small>Lot size requires the pair's pip value and broker contract specifications.</small>`;}
-function backtest(){if(candles.length<30){$("backtestResult").textContent="Not enough candles.";return;}let c=candles.map(x=>x.c),a=ema(c,9),b=ema(c,21),trades=0,wins=0,pos=0,entry=0;for(let i=22;i<c.length;i++){if(!pos&&a[i]>b[i]&&a[i-1]<=b[i-1]){pos=1;entry=c[i];trades++;}else if(pos&&a[i]<b[i]){if(c[i]>entry)wins++;pos=0;}}$("backtestResult").innerHTML=`Closed trades: ${trades}<br>Profitable exits: ${wins}<br>Illustrative win ratio: ${trades?(wins/trades*100).toFixed(1):"0"}%<br><small>Ignores spreads, slippage, fees and realistic execution. Not a reliable performance estimate.</small>`;}
-function addJournal(){let n=$("journalNote").value.trim();if(!n)return;journal.unshift({note:n,result:$("journalResult").value,date:new Date().toLocaleString()});localStorage.setItem("otcJournal",JSON.stringify(journal));$("journalNote").value="";renderJournal();}
-function renderJournal(){$("journalList").innerHTML=journal.map(x=>`<div class="item">${x.note} — <b>${x.result}</b><br><small>${x.date}</small></div>`).join("")||"No journal entries yet.";}
-function previewImage(e){let f=e.target.files[0];if(!f)return;$("preview").src=URL.createObjectURL(f);$("preview").style.display="block";}
-function toggleTheme(){document.body.classList.toggle("light");}
-function exportData(){let rows=["time,pair,signal,price",...historyData.map(x=>[x.time,x.pair,x.signal,x.price].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(","))];let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="forex-signal-history.csv";a.click();URL.revokeObjectURL(a.href);}
-function clearHistory(){if(confirm("Clear signal history?")){historyData=[];localStorage.removeItem("otcHistory");renderHistory();}}
-window.addEventListener("resize",()=>{drawChart("chart");drawChart("chart2")});
-renderHistory();renderJournal();renderWatch();loadMarket();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
