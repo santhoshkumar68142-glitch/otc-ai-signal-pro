@@ -1,131 +1,423 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <title>OTC AI TRADE PRO</title>
+  <meta name="theme-color" content="#080c14">
+  <title>OTC AI TRADE PRO | Professional Terminal</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app-shell">
 
-  <div id="app">
-    <header class="topbar">
-      <div class="brand">✴ OTC AI <span>TRADE PRO</span></div>
-      <div class="top-actions">
-        <span class="demo-tag">DEMO ACCOUNT</span>
-        <button id="themeBtn" aria-label="Toggle theme">☼</button>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>OTC AI <b>TRADE PRO</b></span>
+    </div>
+
+    <div class="top-market-status">
+      <span class="live-dot"></span>
+      SIMULATED MARKETS
+    </div>
+
+    <div class="top-actions">
+      <div class="account-badge">
+        <small>DEMO BALANCE</small>
+        <strong id="balance">$10,000.00</strong>
       </div>
-    </header>
+      <button class="icon-btn" id="notificationBtn" title="Notifications">♢</button>
+      <button class="icon-btn" id="themeBtn" title="Theme">☼</button>
+      <button class="profile-btn" id="profileBtn">DK</button>
+    </div>
+  </header>
 
-    <main>
-      <section id="welcomeScreen" class="welcome-screen">
-        <div class="welcome-card">
-          <div class="logo-mark">✴</div>
-          <p class="eyebrow">NEXT GENERATION TRADING TERMINAL</p>
-          <h1>Trade Smarter.<br><span>Learn Faster.</span></h1>
-          <p class="muted">Explore binary and simulated OTC markets in a demo environment.</p>
-          <button id="enterBtn" class="primary-btn">ENTER DEMO TERMINAL →</button>
-          <p class="small-note">No real money • Virtual demo experience</p>
+  <!-- MAIN NAVIGATION -->
+  <nav class="main-nav">
+    <button class="nav-item active" data-page="trading">▦ Trading</button>
+    <button class="nav-item" data-page="analytics">◫ Analytics</button>
+    <button class="nav-item" data-page="ai">✧ AI Analysis</button>
+    <button class="nav-item" data-page="history">◷ History</button>
+    <button class="nav-item" data-page="wallet">▣ Demo Wallet</button>
+  </nav>
+
+  <!-- MAIN TRADING WORKSPACE -->
+  <main class="workspace" id="tradingPage">
+
+    <!-- LEFT MARKET WATCHLIST -->
+    <aside class="sidebar market-sidebar">
+      <div class="section-heading">
+        <div>
+          <h3>Market Watch</h3>
+          <small>Choose your asset</small>
         </div>
-      </section>
+        <button class="icon-btn" id="watchlistBtn">＋</button>
+      </div>
 
-      <section id="terminal" class="terminal hidden">
-        <div class="market-bar">
+      <div class="market-search">
+        <span>⌕</span>
+        <input id="assetSearch" placeholder="Search markets..." type="search">
+      </div>
+
+      <div class="market-tabs" id="marketTabs">
+        <button class="selected" data-filter="all">All</button>
+        <button data-filter="otc">OTC</button>
+        <button data-filter="forex">Forex</button>
+        <button data-filter="crypto">Crypto</button>
+      </div>
+
+      <div class="asset-list" id="assetList">
+        <button class="asset-row selected" data-asset="EUR/USD OTC">
+          <span class="asset-symbol">EU</span>
+          <span class="asset-info"><b>EUR/USD</b><small>OTC Market</small></span>
+          <span class="asset-price">1.08450</span>
+        </button>
+        <button class="asset-row" data-asset="GBP/USD OTC">
+          <span class="asset-symbol">GU</span>
+          <span class="asset-info"><b>GBP/USD</b><small>OTC Market</small></span>
+          <span class="asset-price">1.27120</span>
+        </button>
+        <button class="asset-row" data-asset="USD/JPY OTC">
+          <span class="asset-symbol">UJ</span>
+          <span class="asset-info"><b>USD/JPY</b><small>OTC Market</small></span>
+          <span class="asset-price">149.250</span>
+        </button>
+        <button class="asset-row" data-asset="AUD/USD OTC">
+          <span class="asset-symbol">AU</span>
+          <span class="asset-info"><b>AUD/USD</b><small>OTC Market</small></span>
+          <span class="asset-price">0.65420</span>
+        </button>
+        <button class="asset-row" data-asset="BTC/USD DEMO">
+          <span class="asset-symbol crypto-symbol">₿</span>
+          <span class="asset-info"><b>BTC/USD</b><small>Crypto Demo</small></span>
+          <span class="asset-price">67500</span>
+        </button>
+        <button class="asset-row" data-asset="GOLD DEMO">
+          <span class="asset-symbol gold-symbol">Au</span>
+          <span class="asset-info"><b>GOLD</b><small>Commodity Demo</small></span>
+          <span class="asset-price">2650</span>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <span class="live-dot"></span>
+        <small>Simulated market engine</small>
+      </div>
+    </aside>
+
+    <!-- CENTRE CHART AREA -->
+    <section class="chart-workspace">
+
+      <div class="asset-header panel">
+        <div class="selected-market">
+          <div class="large-asset-icon">EU</div>
           <div>
-            <span class="muted small">SELECTED MARKET</span>
             <h2 id="assetName">EUR/USD OTC</h2>
+            <small>Simulated OTC Market · Demo</small>
           </div>
-          <select id="assetSelect" aria-label="Select asset">
-            <option value="EUR/USD OTC">EUR/USD OTC</option>
-            <option value="GBP/USD OTC">GBP/USD OTC</option>
-            <option value="USD/JPY OTC">USD/JPY OTC</option>
-            <option value="AUD/USD OTC">AUD/USD OTC</option>
-            <option value="BTC/USD DEMO">BTC/USD DEMO</option>
-            <option value="GOLD DEMO">GOLD DEMO</option>
+        </div>
+        <div class="market-quote">
+          <small>SIMULATED PRICE</small>
+          <strong id="currentPrice">1.08450</strong>
+          <span id="priceChange" class="positive">+0.00%</span>
+        </div>
+      </div>
+
+      <div class="chart-toolbar panel">
+        <div class="tool-group">
+          <span class="tool-label">TIMEFRAME</span>
+          <select id="timeframe">
+            <option value="5">5s</option>
+            <option value="15">15s</option>
+            <option value="30">30s</option>
+            <option value="60" selected>1m</option>
+            <option value="300">5m</option>
+            <option value="900">15m</option>
+            <option value="3600">1h</option>
+            <option value="14400">4h</option>
           </select>
         </div>
 
-        <div class="account-strip">
-          <div>
-            <span class="muted small">VIRTUAL BALANCE</span>
-            <strong id="balance">$10,000.00</strong>
-          </div>
-          <div>
-            <span class="muted small">MARKET MODE</span>
-            <strong class="green-text">SIMULATED DEMO</strong>
-          </div>
+        <div class="tool-group">
+          <span class="tool-label">CHART TYPE</span>
+          <select id="chartType">
+            <option value="candles">Candles</option>
+            <option value="line">Line</option>
+            <option value="bars">Bars</option>
+          </select>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-heading">
-            <div>
-              <h3>Market Chart</h3>
-              <span class="muted small">Illustrative simulated prices</span>
-            </div>
-            <select id="timeframe" aria-label="Chart timeframe">
-              <option value="1">1 minute</option>
-              <option value="5">5 minutes</option>
-              <option value="15">15 minutes</option>
-              <option value="30">30 minutes</option>
-            </select>
-          </div>
-          <div class="chart-placeholder">
-            <div class="chart-watermark">OTC AI TRADE PRO</div>
-            <canvas id="priceChart"></canvas>
-          </div>
-          <div class="chart-tools">
-            <button id="zoomIn">＋ Zoom</button>
-            <button id="zoomOut">－ Zoom</button>
-            <button id="resetChart">Reset</button>
-          </div>
+        <div class="tool-group indicator-tool">
+          <button class="tool-btn" id="indicatorsBtn">ƒx Indicators</button>
+          <button class="tool-btn" id="drawingBtn">／ Drawing</button>
         </div>
 
-        <div class="trade-card">
-          <h3>New Demo Trade</h3>
-          <div class="trade-fields">
-            <label>
-              Investment amount ($)
-              <input id="investment" type="number" min="1" max="10000" value="100">
-            </label>
-            <label>
-              Expiry time
-              <select id="expiry">
-                <option value="30">30 seconds</option>
-                <option value="60" selected>1 minute</option>
-                <option value="180">3 minutes</option>
-                <option value="300">5 minutes</option>
-              </select>
-            </label>
-          </div>
-          <div class="payout-row">
-            <span>Demo payout</span>
-            <strong id="payout">85%</strong>
-          </div>
-          <div class="trade-buttons">
-            <button id="buyBtn" class="buy-btn">▲ BUY / UP</button>
-            <button id="sellBtn" class="sell-btn">▼ SELL / DOWN</button>
-          </div>
-          <p id="tradeMessage" class="trade-message">Choose a direction to start a demo trade.</p>
+        <div class="tool-group chart-actions">
+          <button class="tool-btn" id="crosshairBtn">＋ Crosshair</button>
+          <button class="tool-btn" id="fullscreenBtn">⛶</button>
         </div>
+      </div>
 
-        <div class="history-card">
-          <h3>Demo Trade History</h3>
-          <div id="historyList" class="history-list">
-            <p class="muted">No demo trades yet.</p>
-          </div>
+      <div class="chart-container panel" id="chartContainer">
+        <div class="chart-overlay-top">
+          <span id="chartAssetLabel">EUR/USD OTC</span>
+          <span class="chart-demo-label">DEMO CHART</span>
         </div>
+        <canvas id="priceChart"></canvas>
+        <div class="chart-watermark">OTC AI TRADE PRO</div>
+        <div class="chart-price-label" id="chartPriceLabel">1.08450</div>
+      </div>
 
-        <div class="disclaimer">
-          <strong>TRADING DISCLAIMER</strong>
-          <p>This is a simulated educational demo. Prices, chart movements, trades and results are not live market data or real executions. No profit is guaranteed. Real-money trading is not enabled.</p>
+      <div class="chart-footer panel">
+        <div class="chart-control-group">
+          <button id="zoomIn">＋</button>
+          <button id="zoomOut">－</button>
+          <button id="resetChart">Reset Zoom</button>
+        </div>
+        <div class="chart-control-group">
+          <button id="gridBtn">▦ Grid</button>
+          <button id="autoScrollBtn">↠ Auto Scroll</button>
+        </div>
+      </div>
+
+      <!-- INDICATOR SETTINGS -->
+      <div class="settings-panel panel hidden" id="indicatorPanel">
+        <div class="section-heading">
+          <h3>Technical Indicators</h3>
+          <button class="close-btn" data-close="indicatorPanel">✕</button>
+        </div>
+        <div class="indicator-grid">
+          <label><input type="checkbox" value="EMA"> EMA</label>
+          <label><input type="checkbox" value="SMA"> SMA</label>
+          <label><input type="checkbox" value="RSI"> RSI</label>
+          <label><input type="checkbox" value="MACD"> MACD</label>
+          <label><input type="checkbox" value="BB"> Bollinger Bands</label>
+          <label><input type="checkbox" value="VWAP"> VWAP</label>
+        </div>
+        <button class="primary-btn" id="applyIndicators">Apply Indicators</button>
+      </div>
+
+      <!-- DRAWING SETTINGS -->
+      <div class="settings-panel panel hidden" id="drawingPanel">
+        <div class="section-heading">
+          <h3>Drawing Tools</h3>
+          <button class="close-btn" data-close="drawingPanel">✕</button>
+        </div>
+        <div class="drawing-grid">
+          <button data-drawing="Crosshair">Crosshair</button>
+          <button data-drawing="Trendline">Trendline</button>
+          <button data-drawing="Horizontal">Horizontal Line</button>
+          <button data-drawing="Vertical">Vertical Line</button>
+          <button data-drawing="Support">Support</button>
+          <button data-drawing="Resistance">Resistance</button>
+        </div>
+      </div>
+
+      <!-- BOTTOM TRADE PANEL -->
+      <section class="bottom-panel panel">
+        <div class="bottom-tabs">
+          <button class="bottom-tab active" data-tab="openTrades">Open Trades</button>
+          <button class="bottom-tab" data-tab="tradeHistory">Trade History</button>
+          <button class="bottom-tab" data-tab="orders">Orders</button>
+        </div>
+        <div id="openTrades" class="bottom-content">
+          <div class="empty-state">No open demo trades</div>
+        </div>
+        <div id="tradeHistory" class="bottom-content hidden">
+          <div class="empty-state">No completed trades yet</div>
+        </div>
+        <div id="orders" class="bottom-content hidden">
+          <div class="empty-state">No pending demo orders</div>
         </div>
       </section>
-    </main>
+    </section>
 
-    <footer>OTC AI TRADE PRO <span>•</span> Educational Demo Platform</footer>
+    <!-- RIGHT TRADE PANEL -->
+    <aside class="sidebar trade-sidebar">
+      <div class="section-heading">
+        <div>
+          <h3>Trade Execution</h3>
+          <small>Simulated demo orders</small>
+        </div>
+        <span class="demo-pill">DEMO</span>
+      </div>
+
+      <div class="trade-mode">
+        <button class="selected">Binary</button>
+        <button disabled title="Not available in this demo">More modes</button>
+      </div>
+
+      <div class="trade-input-group">
+        <label for="investment">Investment Amount</label>
+        <div class="input-with-symbol">
+          <span>$</span>
+          <input id="investment" type="number" min="1" max="10000" value="100">
+        </div>
+        <div class="amount-shortcuts">
+          <button data-amount="10">$10</button>
+          <button data-amount="50">$50</button>
+          <button data-amount="100">$100</button>
+          <button data-amount="500">$500</button>
+        </div>
+      </div>
+
+      <div class="trade-input-group">
+        <label for="expiry">Expiration Time</label>
+        <select id="expiry" class="full-input">
+          <option value="30">30 Seconds</option>
+          <option value="60" selected>1 Minute</option>
+          <option value="180">3 Minutes</option>
+          <option value="300">5 Minutes</option>
+          <option value="600">10 Minutes</option>
+        </select>
+      </div>
+
+      <div class="payout-card">
+        <div>
+          <small>Potential Payout</small>
+          <strong id="payout">85%</strong>
+        </div>
+        <div class="payout-amount">
+          <small>Profit if win</small>
+          <strong id="potentialProfit">$85.00</strong>
+        </div>
+      </div>
+
+      <div class="trade-direction-buttons">
+        <button id="buyBtn" class="direction-btn buy-btn">
+          <span>▲</span>
+          <b>BUY / UP</b>
+          <small>Price goes higher</small>
+        </button>
+        <button id="sellBtn" class="direction-btn sell-btn">
+          <span>▼</span>
+          <b>SELL / DOWN</b>
+          <small>Price goes lower</small>
+        </button>
+      </div>
+
+      <label class="confirmation-option">
+        <input type="checkbox" id="confirmTrade" checked>
+        Confirm before opening a trade
+      </label>
+
+      <div id="tradeMessage" class="trade-message">
+        Select an investment and trade direction.
+      </div>
+
+      <div class="trade-summary">
+        <div><span>Available Balance</span><b id="availableBalance">$10,000.00</b></div>
+        <div><span>Payout Rate</span><b class="green-text">85%</b></div>
+        <div><span>Market Type</span><b>Simulated OTC</b></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ANALYTICS PAGE -->
+  <section class="secondary-page hidden" id="analyticsPage">
+    <div class="page-heading"><h2>Trading Analytics</h2><p>Demo performance overview</p></div>
+    <div class="stat-grid">
+      <div class="stat-card panel"><small>Total Trades</small><strong id="totalTrades">0</strong></div>
+      <div class="stat-card panel"><small>Winning Trades</small><strong id="winningTrades">0</strong></div>
+      <div class="stat-card panel"><small>Losing Trades</small><strong id="losingTrades">0</strong></div>
+      <div class="stat-card panel"><small>Win Rate</small><strong id="winRate">0%</strong></div>
+    </div>
+    <div class="panel secondary-card"><h3>Performance Summary</h3><div id="analyticsSummary">Complete demo trades to view statistics.</div></div>
+  </section>
+
+  <!-- AI ANALYSIS PAGE -->
+  <section class="secondary-page hidden" id="aiPage">
+    <div class="page-heading"><h2>✧ AI Market Analysis</h2><p>Educational ICT / Smart Money Concepts workspace</p></div>
+    <div class="ai-grid">
+      <div class="panel secondary-card"><h3>Market Structure</h3><p id="aiStructure">Analysis not yet calculated.</p></div>
+      <div class="panel secondary-card"><h3>ICT Concepts</h3><p>BOS · CHOCH · FVG · Order Blocks · Liquidity Sweeps</p></div>
+      <div class="panel secondary-card"><h3>Risk Reminder</h3><p>Technical analysis does not predict future prices or guarantee a winning trade.</p></div>
+    </div>
+    <button class="primary-btn" id="runAnalysis">Run Demo Analysis</button>
+  </section>
+
+  <!-- HISTORY PAGE -->
+  <section class="secondary-page hidden" id="historyPage">
+    <div class="page-heading"><h2>Trade History</h2><p>All simulated demo results</p></div>
+    <div class="panel secondary-card" id="fullHistory"><div class="empty-state">No demo history available.</div></div>
+  </section>
+
+  <!-- WALLET PAGE -->
+  <section class="secondary-page hidden" id="walletPage">
+    <div class="page-heading"><h2>Demo Wallet</h2><p>Virtual funds only</p></div>
+    <div class="wallet-card panel">
+      <small>AVAILABLE VIRTUAL BALANCE</small>
+      <h1 id="walletBalance">$10,000.00</h1>
+      <button class="primary-btn" id="resetBalance">Reset Demo Balance</button>
+    </div>
+    <div class="panel secondary-card"><h3>Wallet Transactions</h3><div id="walletTransactions">No transactions yet.</div></div>
+  </section>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal panel">
+      <div class="section-heading">
+        <h2>Platform Settings</h2>
+        <button class="close-btn" data-close="settingsModal">✕</button>
+      </div>
+      <div class="settings-list">
+        <label>Theme <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Sound <input id="soundSetting" type="checkbox"></label>
+        <label>Show Grid <input id="gridSetting" type="checkbox" checked></label>
+        <label>Chart Auto Scroll <input id="scrollSetting" type="checkbox" checked></label>
+        <label>Language <select id="languageSetting"><option>English</option><option>Tamil</option></select></label>
+      </div>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- PROFILE MODAL -->
+  <div class="modal-backdrop hidden" id="profileModal">
+    <div class="modal panel">
+      <div class="section-heading">
+        <h2>Demo Profile</h2>
+        <button class="close-btn" data-close="profileModal">✕</button>
+      </div>
+      <div class="profile-details">
+        <div class="profile-avatar">DK</div>
+        <h3>Demo Trader</h3>
+        <p>Personal demo session</p>
+        <span class="demo-pill">DEMO ACCOUNT</span>
+      </div>
+      <p class="muted">This prototype does not create or authenticate real user accounts.</p>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION MODAL -->
+  <div class="modal-backdrop hidden" id="notificationModal">
+    <div class="modal panel">
+      <div class="section-heading">
+        <h2>Notifications</h2>
+        <button class="close-btn" data-close="notificationModal">✕</button>
+      </div>
+      <p class="muted">No new notifications.</p>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <button data-page="trading">▦<small>Trade</small></button>
+    <button data-page="analytics">◫<small>Stats</small></button>
+    <button data-page="ai">✧<small>AI</small></button>
+    <button data-page="history">◷<small>History</small></button>
+    <button data-page="wallet">▣<small>Wallet</small></button>
+  </nav>
+
+  <!-- FOOTER / DISCLAIMER -->
+  <footer class="app-footer">
+    <span>OTC AI TRADE PRO</span>
+    <span>Educational simulated demo · Not a live broker</span>
+    <button id="settingsBtn">⚙ Settings</button>
+    <p>TRADING DISCLAIMER: Simulated prices and trades only. No live market feed, real orders, deposits, withdrawals or guaranteed returns.</p>
+  </footer>
+
+</div>
+<script src="app.js"></script>
 </body>
 </html>
